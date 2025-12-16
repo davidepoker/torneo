@@ -1,0 +1,117 @@
+8Tracking Prevention blocked access to storage for <URL>.
+[NEW] Explain Console errors by using Copilot in Edge: click
+         
+         to explain an error. 
+        Learn more
+        Don't show again
+transformScriptTags.ts:258  You are using the in-browser Babel transformer. Be sure to precompile your scripts for production - https://babeljs.io/docs/setup/
+(anonymous) @ transformScriptTags.ts:258
+LEe @ index.ts:244
+FEe @ index.ts:228
+parse-error.ts:95  Uncaught SyntaxError: /Inline Babel script: Unexpected token, expected "," (431:81)
+
+  429 |
+  430 |                 const dataStr = JSON.stringify(tournamentData, null, 2);
+> 431 |                 const dataBlob = new Blob([dataStr], { type: 'application/json' }]);
+      |                                                                                  ^
+  432 |                 const url = URL.createObjectURL(dataBlob);
+  433 |                 const link = document.createElement('a');
+  434 |                 link.href = url;
+e @ parse-error.ts:95
+r.raise @ index.ts:1507
+r.unexpected @ index.ts:1547
+r.expect @ util.ts:157
+r.parseExprList @ expression.ts:2732
+r.parseNew @ expression.ts:1955
+r.parseNewOrNewTarget @ expression.ts:1942
+r.parseExprAtom @ expression.ts:1204
+r.parseExprAtom @ index.ts:583
+r.parseExprSubscripts @ expression.ts:742
+r.parseUpdate @ expression.ts:721
+r.parseMaybeUnary @ expression.ts:683
+r.parseMaybeUnaryOrPrivate @ expression.ts:417
+r.parseExprOps @ expression.ts:429
+r.parseMaybeConditional @ expression.ts:384
+r.parseMaybeAssign @ expression.ts:301
+r.parseMaybeAssign @ index.ts:3098
+(anonymous) @ expression.ts:257
+r.allowInAnd @ expression.ts:3197
+r.parseMaybeAssignAllowIn @ expression.ts:256
+r.parseVar @ statement.ts:1587
+r.parseVarStatement @ statement.ts:1251
+r.parseStatementContent @ statement.ts:612
+r.parseStatementLike @ statement.ts:482
+r.parseStatementLike @ index.ts:1991
+r.parseStatementListItem @ statement.ts:431
+r.parseBlockOrModuleBlockBody @ statement.ts:1444
+r.parseBlockBody @ statement.ts:1417
+r.parseBlock @ statement.ts:1385
+r.parseFunctionBody @ expression.ts:2626
+(anonymous) @ index.ts:1941
+r.forwardNoArrowParamsConversionAt @ index.ts:2225
+r.parseFunctionBody @ index.ts:1940
+r.parseArrowExpression @ expression.ts:2563
+r.parseParenAndDistinguishExpression @ expression.ts:1847
+r.parseParenAndDistinguishExpression @ index.ts:3197
+r.parseExprAtom @ expression.ts:1170
+r.parseExprAtom @ index.ts:583
+r.parseExprSubscripts @ expression.ts:742
+r.parseUpdate @ expression.ts:721
+r.parseMaybeUnary @ expression.ts:683
+r.parseMaybeUnaryOrPrivate @ expression.ts:417
+r.parseExprOps @ expression.ts:429
+r.parseMaybeConditional @ expression.ts:384
+r.parseMaybeAssign @ expression.ts:301
+r.parseMaybeAssign @ index.ts:3098
+(anonymous) @ expression.ts:257
+r.allowInAnd @ expression.ts:3197
+r.parseMaybeAssignAllowIn @ expression.ts:256
+r.parseVar @ statement.ts:1587
+r.parseVarStatement @ statement.ts:1251
+r.parseStatementContent @ statement.ts:612
+r.parseStatementLike @ statement.ts:482
+r.parseStatementLike @ index.ts:1991
+r.parseStatementListItem @ statement.ts:431
+r.parseBlockOrModuleBlockBody @ statement.ts:1444
+r.parseBlockBody @ statement.ts:1417
+r.parseBlock @ statement.ts:1385
+r.parseFunctionBody @ expression.ts:2626
+r.parseFunctionBody @ index.ts:1946
+r.parseFunctionBodyAndFinish @ expression.ts:2595
+r.parseFunctionBodyAndFinish @ index.ts:1973
+(anonymous) @ statement.ts:1695
+r.withSmartMixTopicForbiddingContext @ expression.ts:3176
+r.parseFunction @ statement.ts:1693
+r.parseFunctionStatement @ statement.ts:1080
+r.parseStatementContent @ statement.ts:525
+r.parseStatementLike @ statement.ts:482
+r.parseStatementLike @ index.ts:1991
+r.parseModuleItem @ statement.ts:419
+r.parseBlockOrModuleBlockBody @ statement.ts:1443
+r.parseBlockBody @ statement.ts:1417
+r.parseProgram @ statement.ts:229
+r.parseTopLevel @ statement.ts:203
+r.parseTopLevel @ index.ts:3379
+r.parse @ index.ts:88
+iR @ index.ts:86
+(anonymous) @ index.ts:29
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+(anonymous) @ babel.min.js:3
+pF @ index.js:251
+sync @ index.js:89
+stopHiding - secret - don't use this - v1 @ rewrite-stack-trace.ts:99
+kV @ transform.ts:66
+DEe @ index.ts:158
+(anonymous) @ transformScriptTags.ts:50
+REe @ transformScriptTags.ts:108
+n @ transformScriptTags.ts:181
+wEe @ transformScriptTags.ts:227
+(anonymous) @ transformScriptTags.ts:263
+LEe @ index.ts:244
+FEe @ index.ts:228
