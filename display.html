@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display TV - Davide Poker Director</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --poker-green: #0A5C3E;
+            --poker-green-light: #0D7A51;
+            --poker-gold: #D4AF37;
+            --dark-bg: #0A0E14;
+            --card-bg: #151B26;
+            --text-primary: #E8EBF0;
+            --text-secondary: #9BA3B4;
+            --border-color: #1F2937;
+            --accent-red: #EF4444;
+            --accent-blue: #3B82F6;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #0F1419 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        .tv-container {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            height: 100vh;
+            padding: 2rem;
+            gap: 2rem;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--poker-green) 0%, var(--poker-green-light) 100%);
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(10, 92, 62, 0.4);
+        }
+        .title-section {
+            display: flex;
+            flex-direction: column;
+        }
+        .title {
+            font-family: 'Barlow', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--poker-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+        }
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-primary);
+            opacity: 0.8;
+            margin-top: 0.25rem;
+        }
+        .sync-status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        .timer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .timer-display {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(21, 27, 38, 0.8) 100%);
+            border: 3px solid var(--poker-green);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 12px 48px rgba(10, 92, 62, 0.5);
+            position: relative;
+        }
+        .timer-display.break {
+            border-color: var(--accent-blue);
+        }
+        .timer-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--poker-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .timer-status.paused {
+            background: var(--accent-red);
+        }
+        .timer-time {
+            font-family: 'Barlow', sans-serif;
+            font-size: 8rem;
+            font-weight: 800;
+            color: var(--poker-gold);
+            text-shadow: 0 6px 24px rgba(212, 175, 55, 0.6);
+            letter-spacing: 8px;
+            line-height: 1;
+        }
+        .timer-level {
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-top: 1.5rem;
+            font-weight: 600;
+        }
+        .blinds-display {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+        .blind-item {
+            text-align: center;
+        }
+        .blind-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.75rem;
+        }
+        .blind-value {
+            font-family: 'Barlow', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--poker-gold);
+        }
+        .prize-section {
+            background: var(--card-bg);
+            border: 2px solid var(--poker-green);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        .prize-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .prize-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .prize-total {
+            font-family: 'Barlow', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--poker-gold);
+            margin-top: 0.5rem;
+        }
+        .prize-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .prize-item {
+            background: var(--dark-bg);
+            padding: 1rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        .prize-position {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .prize-position.first {
+            color: var(--poker-gold);
+            font-size: 1.3rem;
+        }
+        .prize-amount {
+            font-family: 'Barlow', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--poker-gold);
+        }
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        .info-title {
+            font-family: 'Barlow', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--poker-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .info-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        .info-value {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--poker-gold);
+        }
+        .players-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .player-item {
+            background: var(--dark-bg);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .player-rank {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--poker-gold);
+            min-width: 40px;
+        }
+        .player-rank.first {
+            font-size: 1.5rem;
+        }
+        .player-name {
+            flex: 1;
+            font-weight: 600;
+            margin-left: 1rem;
+        }
+        .player-chips {
+            font-family: 'Barlow', sans-serif;
+            font-weight: 700;
+            color: var(--poker-gold);
+        }
+        .footer {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .loading-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .loading-icon {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+        .error-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 2rem;
+        }
+        .error-icon {
+            font-size: 5rem;
+            color: var(--accent-red);
+            margin-bottom: 2rem;
+        }
+        .error-message {
+            font-size: 1.5rem;
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .error-details {
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="loading-screen">
+            <div class="loading-icon">🎰</div>
+            <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;">
+                Caricamento Display TV
+            </div>
+            <div style="color: var(--text-secondary);">
+                Attendere sincronizzazione dati...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DATA_FILE = 'tournament-data.json';
+        let tournamentData = null;
+        let pollInterval = null;
+        let timerInterval = null;
+        let lastLoadTime = 0;
+
+        // Carica dati torneo
+        async function loadTournamentData() {
+            try {
+                const response = await fetch(DATA_FILE + '?t=' + Date.now());
+                if (!response.ok) throw new Error('File non trovato');
+                
+                const newData = await response.json();
+                const dataChanged = JSON.stringify(newData) !== JSON.stringify(tournamentData);
+                
+                tournamentData = newData;
+                lastLoadTime = Date.now();
+                
+                if (dataChanged) {
+                    renderDisplay();
+                }
+                
+                // Aggiorna timer se running
+                if (tournamentData.isRunning && !timerInterval) {
+                    startTimer();
+                } else if (!tournamentData.isRunning && timerInterval) {
+                    stopTimer();
+                }
+                
+            } catch (error) {
+                showError();
+            }
+        }
+
+        // Avvia timer locale
+        function startTimer() {
+            if (timerInterval) return;
+            
+            timerInterval = setInterval(() => {
+                if (tournamentData.timeLeft > 0) {
+                    tournamentData.timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    stopTimer();
+                }
+            }, 1000);
+        }
+
+        // Ferma timer
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // Aggiorna solo display timer
+        function updateTimerDisplay() {
+            const timeElement = document.querySelector('.timer-time');
+            if (timeElement) {
+                timeElement.textContent = formatTime(tournamentData.timeLeft);
+            }
+        }
+
+        // Formatta tempo
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Calcola premi
+        function calculatePrizes(totalPrizePool) {
+            const payouts = [
+                { position: 1, percentage: 40 },
+                { position: 2, percentage: 25 },
+                { position: 3, percentage: 15 },
+                { position: 4, percentage: 12 },
+                { position: 5, percentage: 8 }
+            ];
+            
+            return payouts.map(p => ({
+                ...p,
+                amount: Math.floor((totalPrizePool * p.percentage) / 100)
+            }));
+        }
+
+        // Render display
+        function renderDisplay() {
+            if (!tournamentData || !tournamentData.tournament) {
+                showError();
+                return;
+            }
+
+            const level = tournamentData.blindStructure[tournamentData.currentLevel];
+            const activePlayers = tournamentData.players.filter(p => !p.eliminated);
+            const sortedPlayers = [...activePlayers].sort((a, b) => b.chips - a.chips);
+            const prizePool = (tournamentData.totalBuyIns + tournamentData.totalRebuys) * tournamentData.tournament.buyIn;
+            const prizes = calculatePrizes(prizePool);
+
+            document.getElementById('app').innerHTML = `
+                <div class="tv-container">
+                    <div class="header">
+                        <div class="title-section">
+                            <div class="title">📺 ${tournamentData.tournament.name}</div>
+                            <div class="subtitle">Davide Poker Director</div>
+                        </div>
+                        <div class="sync-status">
+                            🔄 Live
+                        </div>
+                    </div>
+
+                    <div class="main-content">
+                        <div class="timer-section">
+                            <div class="timer-display ${level.isBreak ? 'break' : ''}">
+                                <div class="timer-status ${tournamentData.isRunning ? '' : 'paused'}">
+                                    ${tournamentData.isRunning ? '▶ IN CORSO' : '⏸ PAUSA'}
+                                </div>
+                                ${level.isBreak ? `
+                                    <div style="font-size: 2.5rem; color: var(--accent-blue); margin-bottom: 1.5rem;">
+                                        ☕ PAUSA
+                                    </div>
+                                    <div class="timer-time">${formatTime(tournamentData.timeLeft)}</div>
+                                    <div class="timer-level">${level.breakName}</div>
+                                ` : `
+                                    <div class="timer-time">${formatTime(tournamentData.timeLeft)}</div>
+                                    <div class="timer-level">Livello ${level.level}</div>
+                                    <div class="blinds-display">
+                                        <div class="blind-item">
+                                            <div class="blind-label">Small Blind</div>
+                                            <div class="blind-value">${level.smallBlind.toLocaleString()}</div>
+                                        </div>
+                                        <div class="blind-item">
+                                            <div class="blind-label">Big Blind</div>
+                                            <div class="blind-value">${level.bigBlind.toLocaleString()}</div>
+                                        </div>
+                                        ${level.ante > 0 ? `
+                                            <div class="blind-item">
+                                                <div class="blind-label">Ante</div>
+                                                <div class="blind-value">${level.ante.toLocaleString()}</div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `}
+                            </div>
+
+                            <div class="prize-section">
+                                <div class="prize-header">
+                                    <div class="prize-label">Montepremi Totale</div>
+                                    <div class="prize-total">€${prizePool.toLocaleString()}</div>
+                                </div>
+                                <div class="prize-breakdown">
+                                    ${prizes.map(p => `
+                                        <div class="prize-item">
+                                            <div class="prize-position ${p.position === 1 ? 'first' : ''}">
+                                                ${p.position === 1 ? '🏆 ' : ''}${p.position}° Posto
+                                            </div>
+                                            <div class="prize-amount">€${p.amount.toLocaleString()}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar">
+                            <div class="info-card">
+                                <div class="info-title">📊 Statistiche</div>
+                                <div class="info-row">
+                                    <span class="info-label">Giocatori Attivi</span>
+                                    <span class="info-value">${activePlayers.length}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Giocatori Totali</span>
+                                    <span class="info-value">${tournamentData.players.length}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Buy-ins</span>
+                                    <span class="info-value">${tournamentData.totalBuyIns}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Rebuys</span>
+                                    <span class="info-value">${tournamentData.totalRebuys}</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">Chips in Gioco</span>
+                                    <span class="info-value">${tournamentData.players.reduce((sum, p) => sum + p.chips, 0).toLocaleString()}</span>
+                                </div>
+                            </div>
+
+                            <div class="info-card">
+                                <div class="info-title">👑 Classifica</div>
+                                <div class="players-grid">
+                                    ${sortedPlayers.map((p, i) => `
+                                        <div class="player-item">
+                                            <div class="player-rank ${i === 0 ? 'first' : ''}">
+                                                ${i === 0 ? '🏆' : (i + 1) + '°'}
+                                            </div>
+                                            <div class="player-name">${p.name}</div>
+                                            <div class="player-chips">${p.chips.toLocaleString()}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer">
+                        Ultimo aggiornamento: ${new Date(lastLoadTime).toLocaleTimeString('it-IT')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Mostra errore
+        function showError() {
+            document.getElementById('app').innerHTML = `
+                <div class="error-screen">
+                    <div class="error-icon">❌</div>
+                    <div class="error-message">File Torneo Non Trovato</div>
+                    <div class="error-details">
+                        <p>Il file <strong>tournament-data.json</strong> non è presente o non è accessibile.</p>
+                        <p style="margin-top: 1rem;">Assicurati che:</p>
+                        <ul style="text-align: left; margin-top: 0.5rem;">
+                            <li>Il file sia stato caricato su GitHub</li>
+                            <li>Il nome sia esattamente <strong>tournament-data.json</strong></li>
+                            <li>Sia nella stessa cartella di questo file</li>
+                        </ul>
+                        <p style="margin-top: 2rem; color: var(--text-primary);">
+                            La pagina si aggiornerà automaticamente ogni 2 secondi.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Avvia polling
+        function startPolling() {
+            loadTournamentData();
+            pollInterval = setInterval(loadTournamentData, 2000); // Ogni 2 secondi
+        }
+
+        // Avvia app
+        startPolling();
+    </script>
+</body>
+</html>
