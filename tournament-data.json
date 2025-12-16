@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "exportDate": "2025-12-16T15:29:01.201Z",
+  "exportDate": "2025-12-16T15:50:23.543Z",
   "tournament": {
     "id": 1765896011886,
     "name": "SuperCessy",
@@ -359,7 +359,7 @@
     "timeLeft": 900,
     "isRunning": false,
     "eliminationHistory": [],
-    "lastSaved": "2025-12-16T15:28:26.960Z"
+    "lastSaved": "2025-12-16T15:31:45.538Z"
   },
   "players": [
     {
